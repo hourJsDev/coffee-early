@@ -1,16 +1,28 @@
-# React + Vite
+# Phnom Penh 06:30
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+An interactive zine about Cambodia's early mornings. Browse and stamp field notes, save a route, and print or copy a ticket. The app saves your edition, currency, stamps, stops, checklist, and passenger name in your browser.
 
-Currently, two official plugins are available:
+## Development
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+Use Node.js 20.19+ within the Node 20 release line, or Node.js 22.12+.
 
-## React Compiler
+```sh
+npm ci
+npm run dev
+```
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+Run `npm run lint` to lint the project. Run `npm run build` to create a production build in `dist/` and `npm run preview` to serve that build locally.
 
-## Expanding the Oxlint configuration
+## Where to make changes
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+| Area | Location |
+| --- | --- |
+| Cover, morning checklist, and Khmer phrases | `src/features/cover/` |
+| Field-note content, filters, and details | `src/features/field-notes/` |
+| Route presets, ticket controls, and preview | `src/features/ticket/` |
+| Header, Phnom Penh clock, and footer | `src/layout/` |
+| Browser storage and clipboard feedback | `src/hooks/` |
+| Seasonal palettes and krama patterns | `src/theme.js` |
+| Global typography, animations, and print styles | `src/styles.css` |
+
+`src/App.jsx` connects the three views and owns the state they share.
